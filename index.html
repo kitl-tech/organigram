@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitl s.r.o. - organizační schéma</title>
+<link rel="icon" href="data:,">
+<meta name="claude:search" content="Organizační schéma firmy Kitl s.r.o. podle adresáře Microsoft Entra ID: jednatel, ředitelé a vedoucí s týmy jako stromy podřízených, lidé se stejnou funkcí sloučení do jedné bubliny. Barevně podle oddělení výroba, provoz, obchod a marketing, s vyhledáváním podle jména nebo funkce. Organigram, org chart, struktura firmy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fef1da,#231b14);--ink:light-dark(#524031,#f3e6d0);--dark:light-dark(#2a2a2a,#fbf3e4);--band:light-dark(#f8e4bd,#2e241b);--card:light-dark(#ffffff,#2c231a);--line:light-dark(#dbcfab,#4a3c2e);--mute:light-dark(#7a6656,#c3b19c);--acc:light-dark(#d12023,#ff6b6b);--vyr:light-dark(#b47a00,#ffd466);--obc:light-dark(#448212,#8fcf5c);--bo:light-dark(#7a6656,#c3b19c);--mkt:light-dark(#d12023,#ff6b6b);--oth:light-dark(#dbcfab,#4a3c2e);--yellow:#ffd466}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Work Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Source Serif 4',Georgia,serif;font-weight:700;line-height:1.1;margin:0;color:var(--dark)}
+h1 .brand{color:#d12023}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);padding:10px 0;border-bottom:1px solid var(--line)}
+header .wrap{max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+header h1{font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
+.meta{color:var(--mute);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-left:auto}
+.bar input{font:inherit;font-size:16px;padding:10px 14px;min-height:40px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);flex:1 1 220px;max-width:300px;padding:6px 12px}
+.bar input:focus-visible{outline:3px solid #448212;outline-offset:1px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}
+.keys span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;background:var(--c);margin-right:6px}
+</style>
+<header><div class="wrap">
+<h1><span class="brand">Kitl s.r.o.</span> - organizační schéma</h1>
+<div class="meta" id="meta"></div>
+<div class="bar">
+<input id="q" type="search" placeholder="Hledat jméno nebo funkci" aria-label="Hledat jméno nebo funkci">
+<span class="hint">Najetí = e-mail, klik = přímí podřízení</span>
+<span class="who" id="who" hidden><span id="uname"></span><button id="logout" type="button">Odhlásit</button></span>
+</div>
+</div></header>
+
+<style>
+.hint{font-size:14px;color:var(--mute)}
+.top{display:flex;justify-content:center;padding:16px 16px 0}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;transition:background .15s,border-color .15s}
+.p:hover{border-color:var(--mute)}
+.p:focus-visible,.nm:focus-visible{outline:3px solid #448212;outline-offset:2px}
+.p b{display:block;font-weight:700;color:var(--dark)}
+.p small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.p.g{cursor:default}
+.p.g>b{font-weight:600;color:var(--mute);font-size:13px}
+.p.g>b em{font-style:normal;font-weight:400}
+.names{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:4px}
+.nm{font:inherit;font-size:14px;color:var(--ink);background:none;border:0;border-radius:6px;padding:2px 6px;min-height:28px;cursor:pointer;text-align:start}
+.nm:hover{background:var(--hov,light-dark(#fff8ea,#352a1f))}
+.ceo{padding:14px 22px;text-align:center;border-width:2px;border-color:var(--ink)}
+.ceo b{font-size:24px;font-family:'Source Serif 4',Georgia,serif}
+.trunk{width:2px;height:22px;background:var(--line);margin:0 auto}
+.n{float:right;font-size:13px;color:var(--mute);font-weight:400;font-family:'Work Sans',system-ui,sans-serif;margin-left:8px}
+.cols{display:grid;gap:14px;align-items:start;padding:0 16px 32px}
+.dv{border-top:2px solid var(--line);padding-top:14px;min-width:0}
+.dv h2{background:light-dark(#e3dccb,#3a2f24);color:var(--dark);font-family:'Work Sans',system-ui,sans-serif;font-size:15px;font-weight:700;text-align:center;padding:7px 12px;border-radius:8px}
+.brs{display:grid;gap:10px;align-items:start}
+.br{padding-top:12px;min-width:0}
+.br>.p{border-width:1.5px;border-color:var(--ink)}
+.br>.p b{font-size:17px;font-family:'Source Serif 4',Georgia,serif}
+.p{padding:7px 10px}.p b{font-size:15px;line-height:1.25}.n{float:none;display:block;font-size:13px;margin:0 0 2px}
+.ceo{padding:12px 26px}.ceo b{font-size:24px}
+@media(max-width:1099px){.cols{grid-template-columns:1fr!important}.brs{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))!important}}
+ul{list-style:none;margin:0;padding:0 0 0 6px;border-left:2px solid var(--line);margin-left:6px}
+li{position:relative;padding:6px 0 0 8px}
+li::before{content:"";position:absolute;left:-2px;top:24px;width:8px;border-top:2px solid var(--line)}
+.hit{outline:3px solid #448212;outline-offset:1px;background:light-dark(#e4f0d6,#2f4a1c)}
+.dim{opacity:.3}
+.sel{background:light-dark(#fff3cf,#4a3a14)!important;border-color:#b47a00!important;border-width:2px}
+.rep,.nm.rep{background:light-dark(#e4f0d6,#2f4a1c)!important;border-color:#448212!important}
+.nm.sel{outline:2px solid #b47a00}
+.tip{position:absolute;z-index:5;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:6px 12px;font-size:14px;box-shadow:0 6px 18px #0003;max-width:300px}
+.tip a{color:#448212;font-weight:600;overflow-wrap:anywhere}
+.tip span{color:var(--mute);font-size:13px}
+</style>
+<main>
+<div class="top" id="top"></div>
+<div class="trunk"></div>
+<div class="cols" id="grid"></div>
+</main>
+
+<style>
+footer{padding:18px 0 28px;color:var(--mute);font-size:14px}
+.gate{max-width:560px;margin:48px auto;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:28px}
+.gate h2{font-size:26px;margin-bottom:8px}
+.gate p{margin:0 0 16px;color:var(--mute)}
+.gate button,.who button{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #448212;background:#448212;color:#fff;cursor:pointer}
+.who{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.who button{min-height:32px;padding:0 12px;background:none;color:var(--ink);border-color:var(--line)}
+</style>
+<section class="gate" id="gate" hidden><h2 id="g-title"></h2><p id="g-text"></p><button id="g-btn" hidden></button></section>
+<footer class="wrap">Zdroj: Microsoft Entra ID (uživatelé i kontakty), načítá se živě při každém otevření stránky.</footer>
+
+<script src="config.js"></script>
+<script src="msal-browser.min.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lidi=n=>`${n} ${n===1?'člověk':n>1&&n<5?'lidé':'lidí'}`;
+const pod=n=>`${n} ${n===1?'podřízený':n>1&&n<5?'podřízení':'podřízených'}`;
+const $=i=>document.getElementById(i);
+let ppl=[],kids={},byId={};
+const card=(p,cls='')=>{const n=(kids[p.id]||[]).length;return `<div class="p ${cls}" tabindex="0" role="button" data-id="${esc(p.id)}" data-s="${esc((p.name+' '+p.title).toLowerCase())}"><b>${n?`<span class="n">${pod(n)}</span>`:''}${esc(p.name)}</b><small>${esc(p.title)}</small></div>`};
+const gcard=g=>`<div class="p g" data-s="${esc((g[0].title+' '+g.map(p=>p.name).join(' ')).toLowerCase())}"><b>${esc(g[0].title)} <em>· ${lidi(g.length)}</em></b><span class="names">${g.map(p=>`<button class="nm" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</span></div>`;
+const tree=id=>{
+  const ks=kids[id];if(!ks)return '';
+  const items=[],groups={};
+  ks.forEach(k=>{if(kids[k.id]||!k.title)items.push(k);else{const t=k.title.toLowerCase();if(!groups[t]){groups[t]=[];items.push(groups[t])}groups[t].push(k)}});
+  return `<ul>${items.map(it=>Array.isArray(it)?`<li>${it.length>1?gcard(it.sort((a,b)=>a.name.localeCompare(b.name,'cs'))):card(it[0])}</li>`:`<li>${card(it)}${tree(it.id)}</li>`).join('')}</ul>`;
+};
+function render(data){
+  ppl=data.people;kids={};byId={};
+  ppl.forEach(p=>{byId[p.id]=p;(kids[p.mgr]??=[]).push(p)});
+  const count=id=>(kids[id]||[]).reduce((s,k)=>s+1+count(k.id),0);
+  const roots=ppl.filter(p=>!p.mgr);
+  const boss=roots.find(p=>/jednatel/i.test(p.title))||roots[0];
+  const branches=(kids[boss.id]||[]).slice().sort((a,b)=>/prokurist/.test(b.title)-/prokurist/.test(a.title)||count(b.id)-count(a.id));
+  $('top').innerHTML=card(boss,'ceo');
+  const order=['výroba','provoz (backoffice)','obchod','marketing'],divs={};
+  [...branches,...roots.filter(r=>r!==boss)].forEach(b=>(divs[(b.dept||'').toLowerCase()]??=[]).push(b));
+  const keys=Object.keys(divs).sort((a,b)=>(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99));
+  $('grid').style.gridTemplateColumns=keys.map(k=>`minmax(0,${divs[k].length}fr)`).join(' ');
+  $('grid').innerHTML=keys.map(k=>`<section class="dv"><h2>${esc((k||'ostatní').toUpperCase())}</h2><div class="brs" style="grid-template-columns:repeat(${divs[k].length},minmax(0,1fr))">${divs[k].map(b=>`<section class="br">${card(b)}${tree(b.id)}</section>`).join('')}</div></section>`).join('');
+  $('meta').textContent=`${lidi(ppl.length)}, ${ppl.filter(p=>kids[p.id]).length} vedoucích · stav k ${data.updated}`;
+}
+/* ---------- přihlášení a Microsoft Graph ---------- */
+const C=window.APP_CONFIG||{},SC=['User.Read.All','OrgContact.Read.All'],G='https://graph.microsoft.com/v1.0';
+const inFrame=(()=>{try{return window.top!==window.self}catch{return true}})();
+const base=location.origin+location.pathname.replace(/[^/]*$/,'');
+let pca=null,acct=null;
+function gate(title,text,btn,fn){$('gate').hidden=false;$('g-title').textContent=title;$('g-text').textContent=text||'';const b=$('g-btn');b.hidden=!btn;if(btn){b.textContent=btn;b.onclick=async()=>{b.disabled=true;try{await fn()}catch(e){gate('Přihlášení se nepovedlo',e.message,'Zkusit znovu',fn)}finally{b.disabled=false}}}}
+async function token(){
+  try{return (await pca.acquireTokenSilent({scopes:SC,account:acct})).accessToken}
+  catch(e){if(e instanceof msal.InteractionRequiredAuthError||/interaction_required|consent_required|login_required|no_tokens_found/.test(e.errorCode||'')){
+    if(inFrame)return (await pca.acquireTokenPopup({scopes:SC,account:acct,redirectUri:base+'redirect.html'})).accessToken;
+    await pca.acquireTokenRedirect({scopes:SC,account:acct});return new Promise(()=>{})}
+  throw e}
+}
+async function all(url){const out=[];const t=await token();while(url){const r=await fetch(url,{headers:{Authorization:'Bearer '+t}});if(!r.ok){const e=new Error((await r.json().catch(()=>({})))?.error?.message||('HTTP '+r.status));e.status=r.status;throw e}const j=await r.json();out.push(...(j.value||[]));url=j['@odata.nextLink']}return out}
+async function load(){
+  const [users,contacts,reports]=await Promise.all([
+    all(G+'/users?$select=id,displayName,jobTitle,mail,accountEnabled,userType,department,companyName&$expand=manager($select=id)&$top=999'),
+    all(G+'/contacts?$select=id,displayName,jobTitle,department,companyName,mail&$top=999'),
+    all(G+'/users?$select=id&$expand=directReports($select=id)&$top=999')]);
+  const nm=s=>s.replace(' (Kitl)','').trim();
+  const people=users.filter(u=>u.accountEnabled&&u.userType==='Member'&&u.companyName==='Kitl s.r.o.').map(u=>({id:u.id,name:nm(u.displayName),title:u.jobTitle||'',dept:u.department||'',mgr:u.manager?.id||null,mail:u.mail||''}));
+  const cm={};reports.forEach(u=>(u.directReports||[]).forEach(d=>cm[d.id]=u.id));
+  contacts.forEach(c=>{const m=cm[c.id],t=c.jobTitle||'';if(m&&t)people.push({id:c.id,name:c.displayName.trim(),title:t,dept:c.department||'',mgr:m,mail:c.mail||''})});
+  const ids=new Set(people.map(p=>p.id));people.forEach(p=>{if(!ids.has(p.mgr))p.mgr=null});
+  people.sort((a,b)=>a.name.localeCompare(b.name,'cs'));
+  const d=new Date();return {people,updated:`${d.getDate()}. ${d.getMonth()+1}. ${d.getFullYear()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
+}
+async function openApp(){
+  gate('Načítám schéma…','');$('g-btn').hidden=true;
+  try{const data=await load();$('gate').hidden=true;render(data)}
+  catch(e){gate('Schéma se nepodařilo načíst',e.status===403?'Aplikace nemá oprávnění číst adresář. Správce musí v Entra ID udělit souhlas správce pro oprávnění User.Read.All a OrgContact.Read.All.':e.message,'Zkusit znovu',openApp)}
+}
+(async()=>{
+  if(!C.clientId||!C.tenantId){gate('Aplikace není nastavená','Doplňte clientId a tenantId do souboru config.js podle README.');return}
+  if(!window.msal){gate('Nepodařilo se načíst přihlašování','Obnovte stránku.');return}
+  try{
+    pca=new msal.PublicClientApplication({auth:{clientId:C.clientId,authority:'https://login.microsoftonline.com/'+C.tenantId,redirectUri:base,navigateToLoginRequestUrl:false},cache:{cacheLocation:'localStorage'}});
+    await pca.initialize();
+    const r=await pca.handleRedirectPromise();
+    acct=r?.account||pca.getActiveAccount()||pca.getAllAccounts()[0]||null;
+    if(acct)pca.setActiveAccount(acct);
+  }catch(e){gate('Přihlášení se nepovedlo',e.message,'Zkusit znovu',()=>location.reload());return}
+  if(!acct){gate('Přihlaste se','Organizační schéma je jen pro zaměstnance Kitl s.r.o. Přihlaste se svým firemním účtem Microsoft 365.','Přihlásit se účtem Microsoft',async()=>{
+    if(inFrame){const r=await pca.loginPopup({scopes:SC,redirectUri:base+'redirect.html'});acct=r.account;pca.setActiveAccount(acct);showWho();await openApp()}
+    else await pca.loginRedirect({scopes:SC})});return}
+  showWho();await openApp();
+})();
+function showWho(){$('who').hidden=false;$('uname').textContent=acct.name||acct.username||'';$('logout').onclick=()=>inFrame?pca.logoutPopup({account:acct,redirectUri:base+'redirect.html'}).then(()=>location.reload()):pca.logoutRedirect({account:acct,postLogoutRedirectUri:base})}
+
+
+/* výběr člověka */
+let cur=null;
+function clear(){document.querySelectorAll('.sel,.rep').forEach(e=>e.classList.remove('sel','rep'))}
+function pick(el){
+  const id=el.dataset.id;clear();
+  if(cur===id){cur=null;return}
+  cur=id;el.classList.add('sel');
+  const reps=new Set((kids[id]||[]).map(k=>k.id));
+  document.querySelectorAll('[data-id]').forEach(e=>{if(reps.has(e.dataset.id)){e.classList.add('rep');if(e.classList.contains('nm'))e.closest('.p').classList.add('rep')}});
+}
+/* e-mail při najetí – plovoucí bublina, nic neposouvá */
+const tip=document.createElement('div');tip.className='tip';tip.hidden=true;document.body.appendChild(tip);
+let tEl=null,showT=0,hideT=0;
+function showTip(el){
+  const p=byId[el.dataset.id];if(!p)return;tEl=el;
+  tip.innerHTML=p.mail?`<a href="mailto:${esc(p.mail)}" target="_blank" rel="noopener">${esc(p.mail)}</a>`:'<span>E-mail není v Entra ID vyplněný.</span>';
+  tip.hidden=false;
+  const r=el.getBoundingClientRect(),w=tip.offsetWidth;
+  tip.style.top=(r.bottom+scrollY+2)+'px';
+  tip.style.left=Math.max(8,Math.min(r.left+scrollX,scrollX+document.documentElement.clientWidth-w-8))+'px';
+}
+const hideTip=()=>{tip.hidden=true;tEl=null};
+document.addEventListener('mouseover',e=>{
+  if(tip.contains(e.target)){clearTimeout(hideT);return}
+  const el=e.target.closest('[data-id]');
+  if(el===tEl){clearTimeout(hideT);return}
+  clearTimeout(showT);
+  if(el){showT=setTimeout(()=>{clearTimeout(hideT);showTip(el)},250)}
+  else if(tEl){clearTimeout(hideT);hideT=setTimeout(hideTip,300)}
+});
+document.addEventListener('mouseout',e=>{if(tEl&&!e.relatedTarget?.closest?.('.tip')&&e.relatedTarget?.closest?.('[data-id]')!==tEl){clearTimeout(hideT);hideT=setTimeout(hideTip,300)}});
+addEventListener('scroll',()=>{if(tEl)showTip(tEl)},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('a,.tip'))return;const el=e.target.closest('[data-id]');if(el){pick(el);clearTimeout(showT);showTip(el)}else if(!e.target.closest('input')){clear();cur=null;hideTip()}});
+document.addEventListener('keydown',e=>{const el=e.target.closest?.('[data-id]');if(el&&(e.key==='Enter'||e.key===' ')&&el.classList.contains('p')){e.preventDefault();pick(el);showTip(el)}});
+document.addEventListener('focusin',e=>{const el=e.target.closest?.('[data-id]');if(el)showTip(el)});
+
+const q=$('q');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('.p').forEach(e=>{const m=v&&e.dataset.s.includes(v);e.classList.toggle('hit',!!m);e.classList.toggle('dim',!!v&&!m)});const f=document.querySelector('.hit');if(f)f.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})});
+addEventListener('claude:export',e=>e.detail.setRows('#grid',ppl.map(p=>({'Jméno':p.name,'Funkce':p.title,'Oddělení':p.dept,'E-mail':p.mail||'','Nadřízený':byId[p.mgr]?.name||''}))));
+}
+</script>
+</body>
+</html>
