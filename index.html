@@ -37,9 +37,11 @@ header h1{font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
 <div class="bar">
 <input id="q" type="search" placeholder="Hledat jméno nebo funkci" aria-label="Hledat jméno nebo funkci">
 <span class="hint">Najetí = e-mail, klik = přímí podřízení</span>
+</div>
+<div class="side">
+<span class="who" id="who" hidden><span id="uname"></span><button id="logout" type="button">Odhlásit</button></span>
 <button class="pdf" id="pdf" type="button" title="Uložit schéma jako PDF (v tiskovém dialogu zvolte Uložit jako PDF)">Export do PDF</button>
 </div>
-<span class="who" id="who" hidden><span id="uname"></span><button id="logout" type="button">Odhlásit</button></span>
 </div></header>
 
 <style>
@@ -83,16 +85,16 @@ li::before{content:"";position:absolute;left:-2px;top:24px;width:8px;border-top:
 .tip span{color:var(--mute);font-size:13px}
 </style>
 <style>
-.pr header .bar,.pr .who,.pr .tip,.pr footer,.pr .gate{display:none!important}.pr header{padding:0 0 2px;border:0}.pr .top{padding-top:0}.pr .trunk{height:12px}.pr .cols{grid-template-columns:var(--cols)!important;padding:0 14px 0 2px}
+.pr header .bar,.pr .side,.pr .who,.pr .tip,.pr footer,.pr .gate{display:none!important}.pr header{padding:0 0 2px;border:0}.pr .top{padding-top:0}.pr .trunk{height:12px}.pr .cols{grid-template-columns:var(--cols)!important;padding:0 14px 0 2px}
  html,body{overflow:visible!important}.pr .brs{grid-template-columns:var(--brs)!important}
-.pdf{font:inherit;font-size:14px;font-weight:600;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #448212;background:#448212;color:#fff;cursor:pointer}
+.pdf{font:inherit;font-size:14px;font-weight:600;min-height:32px;padding:0 14px;border-radius:999px;border:1.5px solid #448212;background:#448212;color:#fff;cursor:pointer}
 @media print{
  @page{size:A3 landscape;margin:6mm}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{background:#fff;zoom:var(--z,.72);width:auto!important}
  .top{padding-top:0}.trunk{height:12px}
  header{background:none;border:0;padding:0 0 2px}
- header .bar,.who,.tip,footer,.gate{display:none!important}
+ header .bar,.side,.who,.tip,footer,.gate{display:none!important}
  .cols{grid-template-columns:var(--cols)!important;padding:0 14px 0 2px}
  html,body{overflow:visible!important}
  .brs{grid-template-columns:var(--brs)!important}
@@ -113,7 +115,8 @@ footer{padding:18px 0 28px;color:var(--mute);font-size:14px}
 .gate h2{font-size:26px;margin-bottom:8px}
 .gate p{margin:0 0 16px;color:var(--mute)}
 .gate button,.who button{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #448212;background:#448212;color:#fff;cursor:pointer}
-.who{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center;position:absolute;top:8px;right:16px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.who{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
 header{position:relative}
 .who[hidden]{display:none}
 .who button{min-height:32px;padding:0 12px;background:none;color:var(--ink);border-color:var(--line)}
@@ -201,7 +204,7 @@ async function openApp(){
     else await pca.loginRedirect({scopes:SC})});return}
   showWho();await openApp();
 })();
-function showWho(){$('who').hidden=false;$('uname').textContent=acct.name||acct.username||'';document.querySelector('header .wrap').style.paddingRight=($('who').offsetWidth+28)+'px';$('logout').onclick=()=>inFrame?pca.logoutPopup({account:acct,redirectUri:base+'redirect.html'}).then(()=>location.reload()):pca.logoutRedirect({account:acct,postLogoutRedirectUri:base})}
+function showWho(){$('who').hidden=false;$('uname').textContent=acct.name||acct.username||'';$('logout').onclick=()=>inFrame?pca.logoutPopup({account:acct,redirectUri:base+'redirect.html'}).then(()=>location.reload()):pca.logoutRedirect({account:acct,postLogoutRedirectUri:base})}
 
 
 /* výběr člověka */
