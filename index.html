@@ -37,6 +37,7 @@ header h1{font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
 <div class="bar">
 <input id="q" type="search" placeholder="Hledat jméno nebo funkci" aria-label="Hledat jméno nebo funkci">
 <span class="hint">Najetí = e-mail, klik = přímí podřízení</span>
+<button class="pdf" id="pdf" type="button" title="Uložit schéma jako PDF (v tiskovém dialogu zvolte Uložit jako PDF)">Export do PDF</button>
 <span class="who" id="who" hidden><span id="uname"></span><button id="logout" type="button">Odhlásit</button></span>
 </div>
 </div></header>
@@ -80,6 +81,21 @@ li::before{content:"";position:absolute;left:-2px;top:24px;width:8px;border-top:
 .tip{position:absolute;z-index:5;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:6px 12px;font-size:14px;box-shadow:0 6px 18px #0003;max-width:300px}
 .tip a{color:#448212;font-weight:600;overflow-wrap:anywhere}
 .tip span{color:var(--mute);font-size:13px}
+</style>
+<style>
+.pdf{font:inherit;font-size:14px;font-weight:600;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #448212;background:#448212;color:#fff;cursor:pointer}
+@media print{
+ @page{size:A3 landscape;margin:8mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff;zoom:.72}
+ header{background:none;border:0;padding:0 0 4px}
+ header .bar,.tip,footer,.gate{display:none!important}
+ .cols{grid-template-columns:var(--cols)!important;padding:0}
+ .brs{grid-template-columns:var(--brs)!important}
+ .p{break-inside:avoid}
+ .sel,.rep,.hit{background:var(--card)!important;border-color:var(--line)!important;outline:0!important}
+ .dim{opacity:1}
+}
 </style>
 <main>
 <div class="top" id="top"></div>
@@ -128,7 +144,8 @@ function render(data){
   [...branches,...roots.filter(r=>r!==boss)].forEach(b=>(divs[(b.dept||'').toLowerCase()]??=[]).push(b));
   const keys=Object.keys(divs).sort((a,b)=>(order.indexOf(a)+1||99)-(order.indexOf(b)+1||99));
   $('grid').style.gridTemplateColumns=keys.map(k=>`minmax(0,${divs[k].length}fr)`).join(' ');
-  $('grid').innerHTML=keys.map(k=>`<section class="dv"><h2>${esc((k||'ostatní').toUpperCase())}</h2><div class="brs" style="grid-template-columns:repeat(${divs[k].length},minmax(0,1fr))">${divs[k].map(b=>`<section class="br">${card(b)}${tree(b.id)}</section>`).join('')}</div></section>`).join('');
+  $('grid').style.setProperty('--cols',$('grid').style.gridTemplateColumns);
+  $('grid').innerHTML=keys.map(k=>`<section class="dv"><h2>${esc((k||'ostatní').toUpperCase())}</h2><div class="brs" style="grid-template-columns:repeat(${divs[k].length},minmax(0,1fr));--brs:repeat(${divs[k].length},minmax(0,1fr))">${divs[k].map(b=>`<section class="br">${card(b)}${tree(b.id)}</section>`).join('')}</div></section>`).join('');
   $('meta').textContent=`${lidi(ppl.length)}, ${ppl.filter(p=>kids[p.id]).length} vedoucích · stav k ${data.updated}`;
 }
 /* ---------- přihlášení a Microsoft Graph ---------- */
@@ -217,6 +234,7 @@ document.addEventListener('click',e=>{if(e.target.closest('a,.tip'))return;const
 document.addEventListener('keydown',e=>{const el=e.target.closest?.('[data-id]');if(el&&(e.key==='Enter'||e.key===' ')&&el.classList.contains('p')){e.preventDefault();pick(el);showTip(el)}});
 document.addEventListener('focusin',e=>{const el=e.target.closest?.('[data-id]');if(el)showTip(el)});
 
+$('pdf').onclick=()=>{clear();cur=null;hideTip();q.value='';document.querySelectorAll('.hit,.dim').forEach(e=>e.classList.remove('hit','dim'));window.print()};
 const q=$('q');
 q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('.p').forEach(e=>{const m=v&&e.dataset.s.includes(v);e.classList.toggle('hit',!!m);e.classList.toggle('dim',!!v&&!m)});const f=document.querySelector('.hit');if(f)f.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})});
 addEventListener('claude:export',e=>e.detail.setRows('#grid',ppl.map(p=>({'Jméno':p.name,'Funkce':p.title,'Oddělení':p.dept,'E-mail':p.mail||'','Nadřízený':byId[p.mgr]?.name||''}))));
