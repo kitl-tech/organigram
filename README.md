@@ -19,7 +19,7 @@ Kdo ve schématu chybí, nemá v Entra ID vyplněnou firmu, funkci nebo nadříz
 ### 1. Registrace aplikace v Entra ID (správce M365)
 
 1. https://entra.microsoft.com → **Aplikace → Registrace aplikací → Nová registrace**.
-2. Název `Organigram - Kitl s.r.o.`, typ účtů **Pouze jeden tenant**.
+2. Název `Organizační schéma`, typ účtů **Pouze jeden tenant**.
 3. URI pro přesměrování: platforma **Jednostránková aplikace (SPA)**:
    - `https://kitl-tech.github.io/organigram/`
    - `https://kitl-tech.github.io/organigram/redirect.html` (přihlášení ve vyskakovacím okně, když je schéma vložené na SharePointu)
