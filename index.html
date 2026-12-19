@@ -83,12 +83,14 @@ li::before{content:"";position:absolute;left:-2px;top:24px;width:8px;border-top:
 .tip span{color:var(--mute);font-size:13px}
 </style>
 <style>
+.pr header .bar,.pr .tip,.pr footer,.pr .gate{display:none!important}.pr header{padding:0 0 2px;border:0}.pr .top{padding-top:0}.pr .trunk{height:12px}.pr .cols{grid-template-columns:var(--cols)!important;padding:0}.pr .brs{grid-template-columns:var(--brs)!important}
 .pdf{font:inherit;font-size:14px;font-weight:600;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #448212;background:#448212;color:#fff;cursor:pointer}
 @media print{
- @page{size:A3 landscape;margin:8mm}
+ @page{size:A3 landscape;margin:6mm}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body{background:#fff;zoom:.72}
- header{background:none;border:0;padding:0 0 4px}
+ body{background:#fff;zoom:var(--z,.72);width:auto!important}
+ .top{padding-top:0}.trunk{height:12px}
+ header{background:none;border:0;padding:0 0 2px}
  header .bar,.tip,footer,.gate{display:none!important}
  .cols{grid-template-columns:var(--cols)!important;padding:0}
  .brs{grid-template-columns:var(--brs)!important}
@@ -234,7 +236,13 @@ document.addEventListener('click',e=>{if(e.target.closest('a,.tip'))return;const
 document.addEventListener('keydown',e=>{const el=e.target.closest?.('[data-id]');if(el&&(e.key==='Enter'||e.key===' ')&&el.classList.contains('p')){e.preventDefault();pick(el);showTip(el)}});
 document.addEventListener('focusin',e=>{const el=e.target.closest?.('[data-id]');if(el)showTip(el)});
 
-$('pdf').onclick=()=>{clear();cur=null;hideTip();q.value='';document.querySelectorAll('.hit,.dim').forEach(e=>e.classList.remove('hit','dim'));window.print()};
+$('pdf').onclick=()=>{clear();cur=null;hideTip();q.value='';document.querySelectorAll('.hit,.dim').forEach(e=>e.classList.remove('hit','dim'));fitPrint();window.print()};
+/* přizpůsobí měřítko tak, aby schéma vyplnilo jednu stranu A3 na šířku */
+function fitPrint(){
+  const W=1530,H=1060,b=document.body,r=document.documentElement;r.classList.add('pr');let z=.5;
+  for(let t=1.2;t>=.4;t-=.02){b.style.width=(W/t)+'px';if(b.scrollHeight*t<=H){z=t;break}}
+  b.style.width='';r.classList.remove('pr');r.style.setProperty('--z',z.toFixed(2));
+}
 const q=$('q');
 q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.querySelectorAll('.p').forEach(e=>{const m=v&&e.dataset.s.includes(v);e.classList.toggle('hit',!!m);e.classList.toggle('dim',!!v&&!m)});const f=document.querySelector('.hit');if(f)f.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})});
 addEventListener('claude:export',e=>e.detail.setRows('#grid',ppl.map(p=>({'Jméno':p.name,'Funkce':p.title,'Oddělení':p.dept,'E-mail':p.mail||'','Nadřízený':byId[p.mgr]?.name||''}))));
